@@ -34,7 +34,8 @@
 	}
 
 	&-title,
-	h2:not(.content-block h2) {
+	h2:not(.content-block h2),
+	span:where(.section-title):not(.content-block span) {
 		font-size: clamp(22px, 3vw, 26px);
 		font-weight: 700;
 		text-transform: uppercase;
@@ -44,4 +45,9 @@
 	&:has(.section-description) .section-title {
 		margin-bottom: 32px;
 	}
+}
+
+span:where(.section-title) {
+	display: block;
+	line-height: 1.2;
 }

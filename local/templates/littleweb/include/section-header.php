@@ -6,7 +6,11 @@
     </div>
   <? endif; ?>
 
-  <? $headingTag = ($arParams["HEADING_TAG"] ?? "h2") === "h1" ? "h1" : "h2"; ?>
+  <? $headingTag = match ($arParams["HEADING_TAG"] ?? "h2") {
+    "h1" => "h1",
+    "span" => "span",
+    default => "h2",
+  }; ?>
   <<?= $headingTag ?> class="section-title">
     <?= $arParams["TITLE"] ?>
   </<?= $headingTag ?>>

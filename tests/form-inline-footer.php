@@ -22,4 +22,5 @@ $html = ob_get_clean();
 $is404 = defined('ERROR_404') && ERROR_404 === 'Y';
 if (count($APPLICATION->forms) !== ($is404 ? 0 : 1)) throw new RuntimeException('Форма должна выводиться один раз, кроме 404');
 if (!$is404 && strpos($html, 'data-test-inline-form') > strpos($html, '<footer')) throw new RuntimeException('Форма должна быть перед футером');
+if (!$is404 && $APPLICATION->forms[0]['HEADING_TAG'] !== 'span') throw new RuntimeException('Неверный тег заголовка формы');
 echo $is404 ? "OK: на 404 форма отсутствует\n" : "OK: перед футером одна форма №5 form-inline\n";

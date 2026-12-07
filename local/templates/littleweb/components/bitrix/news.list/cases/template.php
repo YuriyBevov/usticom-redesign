@@ -13,6 +13,7 @@ $this->setFrameMode(true);
 			array(
 				"EYEBROW_TEXT" => $arParams["EYEBROW_TEXT"] ?? '',
 				"TITLE" => $arResult["NAME"],
+				"HEADING_TAG" => "span",
 				"USE_SWIPER_NAVIGATION" => $arParams["USE_SWIPER_NAVIGATION"] ??  "N"
 			),
 			array('MODE' => 'html', 'NAME' => 'шапку раздела', 'SHOW_BORDER' => false)

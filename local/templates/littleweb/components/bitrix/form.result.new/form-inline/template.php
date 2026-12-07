@@ -5,6 +5,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 includeComponentAssets('form.result.new/form-inline');
 $modalMode = ($arParams['MODAL_MODE'] ?? 'N') === 'Y';
 $embeddedMode = ($arParams['EMBEDDED_MODE'] ?? 'N') === 'Y';
+$headingTag = ($arParams['HEADING_TAG'] ?? 'h2') === 'span' ? 'span' : 'h2';
 ?>
 <section class="form-inline<?= $modalMode ? ' form-inline--modal' : ($embeddedMode ? ' form-inline--embedded' : ' callback section') ?>">
 	<div<?= $modalMode || $embeddedMode ? '' : ' class="container"' ?>>
@@ -12,7 +13,7 @@ $embeddedMode = ($arParams['EMBEDDED_MODE'] ?? 'N') === 'Y';
 			<?php if (($arParams['SHOW_HEADER'] ?? 'Y') !== 'N' && (!empty($arResult['FORM_TITLE']) || !empty($arResult['FORM_DESCRIPTION']))): ?>
 				<div class="section-header">
 					<?php if (!$modalMode): ?><div class="eyebrow">заявка</div><?php endif; ?>
-					<?php if (!empty($arResult['FORM_TITLE'])): ?><h2 class="section-title"><?= $arResult['FORM_TITLE'] ?></h2><?php endif; ?>
+				<?php if (!empty($arResult['FORM_TITLE'])): ?><<?= $headingTag ?> class="section-title"><?= $arResult['FORM_TITLE'] ?></<?= $headingTag ?>><?php endif; ?>
 					<?php if (!empty($arResult['FORM_DESCRIPTION'])): ?><div class="form-inline__description"><?= $arResult['FORM_DESCRIPTION'] ?></div><?php endif; ?>
 				</div>
 			<?php endif; ?>

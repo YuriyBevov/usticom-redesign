@@ -101,7 +101,7 @@ unset($GLOBALS[$compoundFilterName]);
 		<div class="profit__layout">
 			<div class="profit__comparison">
 				<div class="profit__column profit__column--positive">
-					<h3>С аутсорсингом</h3>
+					<span class="profit__column-title">С аутсорсингом</span>
 					<?php $APPLICATION->IncludeFile(
 						SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-positive.php",
 						[],
@@ -109,7 +109,7 @@ unset($GLOBALS[$compoundFilterName]);
 					); ?>
 				</div>
 				<div class="profit__column profit__column--negative">
-					<h3>Без аутсорсинга</h3>
+					<span class="profit__column-title">Без аутсорсинга</span>
 					<?php $APPLICATION->IncludeFile(
 						SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-negative.php",
 						[],

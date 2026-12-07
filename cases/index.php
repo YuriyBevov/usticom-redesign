@@ -62,6 +62,7 @@ $APPLICATION->SetTitle("Наши кейсы");
 		"IBLOCK_TYPE" => "usticom_site_content",
 		"INCLUDE_IBLOCK_INTO_CHAIN" => "Y",
 		"LIST_ACTIVE_DATE_FORMAT" => "d.m.Y",
+		"LIST_HEADING_TAG" => "span",
 		"LIST_FIELD_CODE" => [
 			0 => "",
 			1 => "",

@@ -8,7 +8,10 @@
 
   <link rel="shortcut icon" type="image/x-icon" href="<?= SITE_TEMPLATE_PATH ?>/favicon.ico" />
 
-  <? $APPLICATION->ShowHead(); ?>
+  <?php
+  include __DIR__ . '/include/canonical.php';
+  $APPLICATION->ShowHead();
+  ?>
   <title><? $APPLICATION->ShowTitle() ?></title>
 
   <?
