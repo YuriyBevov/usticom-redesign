@@ -5,6 +5,7 @@
 <?php if (!defined('ERROR_404') || ERROR_404 !== 'Y'): ?>
 	<?php $APPLICATION->IncludeComponent('bitrix:form.result.new', 'form-inline', [
 		'WEB_FORM_ID' => 5,
+		'HEADING_TAG' => 'span',
 		'IGNORE_CUSTOM_TEMPLATE' => 'Y',
 		'USE_EXTENDED_ERRORS' => 'Y',
 		'CACHE_TYPE' => 'N',

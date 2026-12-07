@@ -35,7 +35,7 @@ if (!$arResult["REASONS"]) {
 		<div class="reasons__request">
 			<div class="reasons__request-intro">
 				<div class="eyebrow">заявка</div>
-				<h2 class="section-title">Получите консультацию эксперта</h2>
+				<span class="section-title">Получите консультацию эксперта</span>
 				<p>Расскажите о вашей задаче — мы предложим лучшее решение.</p>
 			</div>
 			<?php

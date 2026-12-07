@@ -40,7 +40,7 @@ if ($description === "") {
 		<div class="partnership__intro">
 			<div class="section-header partnership__header">
 				<div class="eyebrow">международное сотрудничество</div>
-				<h2 class="section-title">С какими странами мы работаем</h2>
+				<span class="section-title">С какими странами мы работаем</span>
 			</div>
 			<div class="partnership__description"><?= $descriptionType === "html" ? $description : nl2br(htmlspecialcharsbx($description)) ?></div>
 			<div class="partnership__visual">

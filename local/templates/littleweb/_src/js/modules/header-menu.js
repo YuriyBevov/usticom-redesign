@@ -26,7 +26,16 @@ const initHeaderMenu = () => {
         const updateHeaderBottom = () => {
             document.documentElement.style.setProperty("--header-bottom", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
         };
-        new ResizeObserver(updateHeaderBottom).observe(header);
+        const adminPanel = document.getElementById("bx-panel");
+        const headerResizeObserver = new ResizeObserver(() => {
+            document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+            if (adminPanel) {
+                document.documentElement.style.setProperty("--bitrix-panel-height", `${adminPanel.offsetHeight}px`);
+            }
+            updateHeaderBottom();
+        });
+        headerResizeObserver.observe(header);
+        if (adminPanel) headerResizeObserver.observe(adminPanel);
         window.addEventListener("scroll", updateHeaderBottom, { passive: true });
         window.addEventListener("resize", updateHeaderBottom);
         updateHeaderBottom();
@@ -208,7 +217,7 @@ const initHeaderMenu = () => {
                 if (mobileOpen) { event.preventDefault(); closeMobile(); }
                 if (desktopOpen) {
                     event.preventDefault();
-                    desktopOpen.querySelector(".nav__link").focus();
+                    desktopOpen.querySelector(".nav__link").focus({ preventScroll: true });
                     closeDesktop();
                 }
             }

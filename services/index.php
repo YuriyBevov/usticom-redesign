@@ -72,6 +72,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 	if ($catalogTemplate === "lw-catalog") {
 		$APPLICATION->SetPageProperty("description", "Услуги компании Юстиком. ✅ Аудит, бухгалтерское и юридическое сопровождение от компании Юстиком. Звоните: ☎ +7 (495) 287-92-68.");
 		$APPLICATION->SetPageProperty("title", "Наши услуги — Услуги аутсорсинга в Москве");
+		$APPLICATION->SetPageProperty("canonical_path", "/services/");
 	}
 	$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 

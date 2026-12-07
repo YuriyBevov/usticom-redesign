@@ -19,7 +19,7 @@ $picture = $block["PICTURE"];
 				<div class="industries__heading">
 					<div class="eyebrow">расскажем</div>
 					<?php if ($block["NAME"] !== ""): ?>
-						<h2 class="section-title"><?= htmlspecialcharsbx($block["NAME"]) ?></h2>
+						<span class="section-title"><?= htmlspecialcharsbx($block["NAME"]) ?></span>
 					<?php endif; ?>
 				</div>
 				<?php if ($block["DESCRIPTION"] !== ""): ?>

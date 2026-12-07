@@ -13,6 +13,7 @@ $sectionTitle = trim((string)($arParams["SECTION_TITLE"] ?? ""));
 					array(
 						"EYEBROW_TEXT" => 'какие есть',
 						"TITLE" => $sectionTitle !== "" ? htmlspecialcharsbx($sectionTitle) : $arResult["NAME"],
+						"HEADING_TAG" => "span",
 						"USE_SWIPER_NAVIGATION" => $arParams["USE_SWIPER_NAVIGATION"] ??  "N"
 					),
 					array('MODE' => 'html', 'NAME' => 'шапку раздела', 'SHOW_BORDER' => false)

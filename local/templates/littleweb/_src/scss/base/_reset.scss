@@ -45,7 +45,7 @@ body {
 	letter-spacing: var(--site-base-letter-spacing);
 	color: var(--site-base-text-color);
 	background-color: var(--site-bg-color);
-	overflow-x: hidden !important;
+	overflow-x: clip;
 	-webkit-font-smoothing: antialiased;
 	scrollbar-gutter: stable;
 

@@ -22,6 +22,7 @@ $buildTagUrl = static function (string $baseUrl, string $tag): string {
 			array(
 				"EYEBROW_TEXT" => $arParams["EYEBROW_TEXT"] ?? '',
 				"TITLE" => $arResult["NAME"],
+				"HEADING_TAG" => $arParams["HEADING_TAG"] ?? "h2",
 				"TEXT" => $arResult["DESCRIPTION"] ?? '',
 				"USE_SWIPER_NAVIGATION" => $arParams["USE_SWIPER_NAVIGATION"] ??  "N"
 			),
