@@ -8,14 +8,6 @@ $arUrlRewrite=array (
     'PATH' => '/publications/index.php',
     'SORT' => 100,
   ),
-  1 =>
-  array (
-    'CONDITION' => '#^/products/#',
-    'RULE' => '',
-    'ID' => 'bitrix:catalog',
-    'PATH' => '/products/index.php',
-    'SORT' => 100,
-  ),
   29 =>
   array (
     'CONDITION' => '#^/events/#',
