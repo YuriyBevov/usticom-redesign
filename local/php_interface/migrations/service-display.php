@@ -10,6 +10,7 @@ $apply = in_array('--apply', $argv, true);
 $definitions = [
     'SEO_EYEBROW' => ['NAME' => 'Бровь SEO-блока', 'PROPERTY_TYPE' => 'S'],
     'SEO_TITLE' => ['NAME' => 'Заголовок SEO-блока', 'PROPERTY_TYPE' => 'S'],
+    'SERVICE_PREVIEW_TITLE' => ['NAME' => 'Заголовок краткого описания', 'PROPERTY_TYPE' => 'S'],
     'SHOW_IN_SLIDER_ON_LISTING_PAGE' => ['NAME' => 'Выводить в слайдере на странице раздела', 'PROPERTY_TYPE' => 'L'],
 ];
 $properties = [];
