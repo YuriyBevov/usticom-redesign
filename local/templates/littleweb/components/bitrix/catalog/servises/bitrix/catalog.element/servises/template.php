@@ -8,6 +8,8 @@ $this->setFrameMode(true);
 $name = (string)($arResult["~NAME"] ?? $arResult["NAME"] ?? "");
 $preview = trim((string)($arResult["PROPERTIES"]["SERVICE_PREVIEW_TEXT"]["~VALUE"]["TEXT"] ?? $arResult["PROPERTIES"]["SERVICE_PREVIEW_TEXT"]["~VALUE"]["TEXT"] ?? ""));
 $previewType = (string)($arResult["PREVIEW_TEXT_TYPE"] ?? "text");
+$previewTitle = trim((string)($arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["~VALUE"] ?? $arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["VALUE"] ?? ""));
+$previewTitle = $previewTitle === "" ? "Коротко об услуге" : $previewTitle;
 $picture = !empty($arResult["DETAIL_PICTURE"]) ? $arResult["DETAIL_PICTURE"] : ($arResult["PREVIEW_PICTURE"] ?? null);
 $imageBase = SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/_src/images/detail/";
 
@@ -18,6 +20,7 @@ $seoTitle = trim((string)($arResult["PROPERTIES"]["SEO_TITLE"]["~VALUE"] ?? $arR
 
 $heroEyebrow = (string)($arResult["SECTION"]["NAME"] ?? "Услуги");
 $heroPriceLink = $arResult['PRICE_SECTION_LINK'] ?? null;
+$isAuditService = ($arResult["SECTION"]["PATH"][0]["CODE"] ?? $arResult["SECTION"]["CODE"] ?? "") === "audit";
 ?>
 
 
@@ -40,7 +43,7 @@ include dirname(__DIR__, 3) . "/partials/detail-hero.php";
 		<div class="container">
 			<div class="section-header">
 				<div class="eyebrow">расскажем</div>
-				<h2 class="section-title">Коротко об услуге</h2>
+				<h2 class="section-title"><?= htmlspecialcharsbx($previewTitle) ?></h2>
 			</div>
 			<div class="content-block"><?= $previewType === "html" ? $preview : nl2br(htmlspecialcharsbx($preview)) ?></div>
 		</div>
@@ -92,47 +95,49 @@ $APPLICATION->IncludeComponent("bitrix:news.list", "includes", [
 unset($GLOBALS[$compoundFilterName]);
 ?>
 
-<section class="section section--bg-initial profit">
-	<div class="container">
-		<div class="section-header">
-			<div class="eyebrow">плюсы и минусы</div>
-			<h2 class="section-title">Почему аутсорсинг — это выгодно</h2>
-		</div>
-		<div class="profit__layout">
-			<div class="profit__comparison">
-				<div class="profit__column profit__column--positive">
-					<span class="profit__column-title">С аутсорсингом</span>
-					<?php $APPLICATION->IncludeFile(
-						SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-positive.php",
-						[],
-						["MODE" => "html", "NAME" => "Преимущества аутсорсинга", "SHOW_BORDER" => true]
-					); ?>
-				</div>
-				<div class="profit__column profit__column--negative">
-					<span class="profit__column-title">Без аутсорсинга</span>
-					<?php $APPLICATION->IncludeFile(
-						SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-negative.php",
-						[],
-						["MODE" => "html", "NAME" => "Недостатки работы без аутсорсинга", "SHOW_BORDER" => true]
-					); ?>
-				</div>
-				<span class="profit__vs" aria-hidden="true">VS</span>
+<?php if (!$isAuditService): ?>
+	<section class="section section--bg-initial profit">
+		<div class="container">
+			<div class="section-header">
+				<div class="eyebrow">плюсы и минусы</div>
+				<h2 class="section-title">Почему аутсорсинг — это выгодно</h2>
 			</div>
-			<div class="profit__benefits">
-				<ul class="profit__metrics">
-					<li class="profit__metric">
-						<p class="profit__value"><span>до</span> <strong>30%</strong></p>
-						<p class="profit__caption">снижение<br>операционных затрат</p>
-					</li>
-					<li class="profit__metric">
-						<p class="profit__value"><span>до</span> <strong>40%</strong></p>
-						<p class="profit__caption">повышение<br>эффективности</p>
-					</li>
-				</ul>
+			<div class="profit__layout">
+				<div class="profit__comparison">
+					<div class="profit__column profit__column--positive">
+						<span class="profit__column-title">С аутсорсингом</span>
+						<?php $APPLICATION->IncludeFile(
+							SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-positive.php",
+							[],
+							["MODE" => "html", "NAME" => "Преимущества аутсорсинга", "SHOW_BORDER" => true]
+						); ?>
+					</div>
+					<div class="profit__column profit__column--negative">
+						<span class="profit__column-title">Без аутсорсинга</span>
+						<?php $APPLICATION->IncludeFile(
+							SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/partials/profit-negative.php",
+							[],
+							["MODE" => "html", "NAME" => "Недостатки работы без аутсорсинга", "SHOW_BORDER" => true]
+						); ?>
+					</div>
+					<span class="profit__vs" aria-hidden="true">VS</span>
+				</div>
+				<div class="profit__benefits">
+					<ul class="profit__metrics">
+						<li class="profit__metric">
+							<p class="profit__value"><span>до</span> <strong>25%</strong></p>
+							<p class="profit__caption">снижение<br>операционных затрат</p>
+						</li>
+						<li class="profit__metric">
+							<p class="profit__value"><span>до</span> <strong>35%</strong></p>
+							<p class="profit__caption">повышение<br>эффективности</p>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</div>
-	</div>
-</section>
+	</section>
+<?php endif; ?>
 
 <?php
 $compoundFilterName = "serviceWorkflowFilter";
@@ -247,25 +252,27 @@ endif; ?>
 	"DISPLAY_BOTTOM_PAGER" => "N",
 ], $component, ["HIDE_ICONS" => "Y"]); ?>
 
-<?php $APPLICATION->IncludeComponent("bitrix:news.list", "partnership", [
-	"IBLOCK_TYPE" => "usticom_site_content",
-	"IBLOCK_ID" => 31,
-	"NEWS_COUNT" => 50,
-	"SORT_BY1" => "SORT",
-	"SORT_ORDER1" => "ASC",
-	"SORT_BY2" => "ID",
-	"SORT_ORDER2" => "ASC",
-	"FIELD_CODE" => ["NAME", "PREVIEW_PICTURE"],
-	"CHECK_DATES" => "Y",
-	"CACHE_TYPE" => "A",
-	"CACHE_TIME" => 36000000,
-	"CACHE_GROUPS" => "Y",
-	"SET_TITLE" => "N",
-	"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
-	"ADD_SECTIONS_CHAIN" => "N",
-	"DISPLAY_TOP_PAGER" => "N",
-	"DISPLAY_BOTTOM_PAGER" => "N",
-], $component, ["HIDE_ICONS" => "Y"]); ?>
+<?php if (!$isAuditService): ?>
+	<?php $APPLICATION->IncludeComponent("bitrix:news.list", "partnership", [
+		"IBLOCK_TYPE" => "usticom_site_content",
+		"IBLOCK_ID" => 31,
+		"NEWS_COUNT" => 50,
+		"SORT_BY1" => "SORT",
+		"SORT_ORDER1" => "ASC",
+		"SORT_BY2" => "ID",
+		"SORT_ORDER2" => "ASC",
+		"FIELD_CODE" => ["NAME", "PREVIEW_PICTURE"],
+		"CHECK_DATES" => "Y",
+		"CACHE_TYPE" => "A",
+		"CACHE_TIME" => 36000000,
+		"CACHE_GROUPS" => "Y",
+		"SET_TITLE" => "N",
+		"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
+		"ADD_SECTIONS_CHAIN" => "N",
+		"DISPLAY_TOP_PAGER" => "N",
+		"DISPLAY_BOTTOM_PAGER" => "N",
+	], $component, ["HIDE_ICONS" => "Y"]); ?>
+<?php endif; ?>
 
 
 <?php if ($detail !== ""): ?>
