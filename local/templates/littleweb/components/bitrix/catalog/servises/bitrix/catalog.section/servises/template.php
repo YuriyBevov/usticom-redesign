@@ -4,6 +4,8 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 }
 
 $this->setFrameMode(true);
+$arResult['OG_IMAGE'] = $arResult['HERO_PICTURE']['SRC'] ?? '';
+$component->setResultCacheKeys(['OG_IMAGE']);
 $heroTitle = trim((string)($arResult["IPROPERTY_VALUES"]["SECTION_PAGE_TITLE"] ?? "")) ?: (string)($arResult["~NAME"] ?? $arResult["NAME"]);
 $heroEyebrow = (string)($arParams["EYEBROW_TEXT"] ?? "наши услуги");
 $heroPriceLink = $arResult['PRICE_SECTION_LINK'] ?? null;

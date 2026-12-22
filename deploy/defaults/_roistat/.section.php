@@ -1,6 +1,0 @@
-<?
-$sSectionName = "roistat";
-$arDirProperties = Array(
-
-);
-?>

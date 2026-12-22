@@ -15,20 +15,26 @@ foreach ($moreSections as $section) {
 <nav class="nav <?= $mobile ? 'mobile-menu__services' : 'header__nav' ?>" aria-label="Услуги">
     <ul class="nav__list">
         <?php foreach ($visibleSections as $index => $section): ?>
-            <?php $submenuId = $prefix . '-' . (int)$section['PARAMS']['SECTION_ID']; ?>
-            <li class="nav__list-item<?= $section['SELECTED'] ? ' is-current' : '' ?><?= $section['CHILDREN'] ? ' nav__list-item--parent' : '' ?>">
+            <?php
+            $submenuId = $prefix . '-' . (int)$section['PARAMS']['SECTION_ID'];
+            $children = $mobile ? $section['CHILDREN'] : array_values(array_filter(
+                $section['CHILDREN'],
+                static fn($child) => empty($child['PARAMS']['HIDE_IN_DESKTOP_MENU'])
+            ));
+            ?>
+            <li class="nav__list-item<?= $section['SELECTED'] ? ' is-current' : '' ?><?= $children ? ' nav__list-item--parent' : '' ?>">
                 <div class="nav__row">
-                    <a class="nav__link" href="<?= htmlspecialcharsbx($section['LINK']) ?>"<?= $section['SELECTED'] ? ' aria-current="true"' : '' ?><?= !$mobile && $section['CHILDREN'] ? ' aria-expanded="false" aria-controls="' . $submenuId . '"' : '' ?>><?= htmlspecialcharsbx($section['TEXT']) ?></a>
-                    <?php if ($mobile && $section['CHILDREN']): ?>
+                    <a class="nav__link" href="<?= htmlspecialcharsbx($section['LINK']) ?>"<?= $section['SELECTED'] ? ' aria-current="true"' : '' ?><?= !$mobile && $children ? ' aria-expanded="false" aria-controls="' . $submenuId . '"' : '' ?>><?= htmlspecialcharsbx($section['TEXT']) ?></a>
+                    <?php if ($mobile && $children): ?>
                         <button class="nav__toggle" type="button" aria-label="<?= htmlspecialcharsbx('Услуги раздела «' . $section['TEXT'] . '»') ?>" aria-expanded="false" aria-controls="<?= $submenuId ?>">
                             <svg width="14" height="8" aria-hidden="true"><use href="<?= SITE_TEMPLATE_PATH ?>/_dist/sprite.svg#icon-chevron-down"></use></svg>
                         </button>
                     <?php endif; ?>
                 </div>
-                <?php if ($section['CHILDREN']): ?>
+                <?php if ($children): ?>
                     <div class="nav__dropdown" id="<?= $submenuId ?>"<?= $mobile ? ' hidden' : '' ?>>
                         <div class="nav__columns">
-                            <?php $columns = $mobile ? [$section['CHILDREN']] : array_chunk($section['CHILDREN'], (int)ceil(count($section['CHILDREN']) / 4)); ?>
+                            <?php $columns = $mobile ? [$children] : array_chunk($children, (int)ceil(count($children) / 4)); ?>
                             <?php foreach ($columns as $column): ?>
                                 <ul class="nav__sublist">
                                     <?php foreach ($column as $child): ?>

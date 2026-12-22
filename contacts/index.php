@@ -7,8 +7,7 @@ $APPLICATION->SetTitle("Контакты");
 
 <section class="section section--bg-initial contacts">
 	<div class="container">
-		<div class="contacts__layout" itemscope itemtype="https://schema.org/Organization">
-			<meta itemprop="name" content="Юстиком">
+		<div class="contacts__layout">
 			<div class="contacts__content">
 				<? $APPLICATION->IncludeFile(
 					SITE_TEMPLATE_PATH . '/include/section-header.php',
@@ -29,7 +28,7 @@ $APPLICATION->SetTitle("Контакты");
 							</svg>
 							<span>Телефон</span>
 						</div>
-						<div class="contacts__card-value" itemprop="telephone">
+						<div class="contacts__card-value">
 							<? $APPLICATION->IncludeFile(SITE_DIR . 'include/phone.php', [], ['MODE' => 'html', 'NAME' => 'Телефон', 'SHOW_BORDER' => true]); ?>
 						</div>
 						<span class="contacts__card-note">
@@ -50,7 +49,7 @@ $APPLICATION->SetTitle("Контакты");
 							</svg>
 							<span>Почта</span>
 						</div>
-						<div class="contacts__card-value" itemprop="email">
+						<div class="contacts__card-value">
 							<? $APPLICATION->IncludeFile(SITE_DIR . 'include/mail.php', [], ['MODE' => 'html', 'NAME' => 'Почта', 'SHOW_BORDER' => true]); ?>
 						</div>
 						<span class="contacts__card-note">Ответим в течение 1 часа</span>
@@ -62,14 +61,14 @@ $APPLICATION->SetTitle("Контакты");
 						</a>
 					</div>
 
-					<div class="contacts__card" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+					<div class="contacts__card">
 						<div class="contacts__card-heading">
 							<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
 								<use href="<?= SITE_TEMPLATE_PATH ?>/_dist/sprite.svg#icon-pin"></use>
 							</svg>
 							<span>Адрес</span>
 						</div>
-						<address class="contacts__card-value" itemprop="streetAddress">
+						<address class="contacts__card-value">
 							<? $APPLICATION->IncludeFile(SITE_DIR . 'include/address.php', [], ['MODE' => 'html', 'NAME' => 'Адрес', 'SHOW_BORDER' => true]); ?>
 						</address>
 						<a class="contacts__card-action" data-form-links-ignore href="https://yandex.ru/maps/?pt=37.617813271164,55.80501085104&amp;z=17&amp;l=map" target="_blank" rel="noopener noreferrer">

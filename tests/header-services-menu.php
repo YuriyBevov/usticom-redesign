@@ -29,6 +29,14 @@ namespace {
             return new Rows([['ID' => 20, 'XML_ID' => 'Y'], ['ID' => 21, 'XML_ID' => 'N']]);
         }
     }
+    class CIBlockPropertyEnum {
+        public static bool $available = false;
+        public static function GetList($sort, $filter): Rows {
+            check($filter['IBLOCK_ID'] === 5 && $filter['CODE'] === 'HIDE_SERVICE_IN_TOP_MENU'
+                && $filter['XML_ID'] === 'Y', 'Вариант «Да» нужно искать по коду и XML_ID');
+            return new Rows(self::$available ? [['ID' => 80]] : []);
+        }
+    }
     class CIBlockSection {
         public static array $flags = [];
         public static function GetList($sort, $filter, $count, $fields): Rows {
@@ -43,9 +51,14 @@ namespace {
         }
     }
     class CIBlockElement {
-        public static function GetList($sort, $filter, ...$args): Rows {
+        public static array $visibility = [];
+        public static function GetList($sort, $filter, $groupBy, $navigation, $fields): Rows {
+            check(in_array('PROPERTY_HIDE_SERVICE_IN_TOP_MENU', $fields, true) === CIBlockPropertyEnum::$available, 'Свойство может отсутствовать до миграции');
             $id = $filter['SECTION_ID'];
-            return new Rows([['ID' => $id, '~NAME' => 'Услуга ' . $id, '~DETAIL_PAGE_URL' => '/service-' . $id . '/']]);
+            return new Rows([[
+                'ID' => $id, '~NAME' => 'Услуга ' . $id, '~DETAIL_PAGE_URL' => '/service-' . $id . '/',
+                'PROPERTY_HIDE_SERVICE_IN_TOP_MENU_ENUM_ID' => self::$visibility[$id] ?? null,
+            ]]);
         }
     }
     function loadMenu(array $flags, string $type): array {
@@ -88,5 +101,14 @@ namespace {
     $menu = loadMenu([null, 0], 'boolean');
     check(!str_contains(renderMenu($menu, 'desktop'), 'class="nav__link"'), 'При пустом выборе на ПК разделы не выводятся');
     check(substr_count(renderMenu($menu, 'mobile'), 'class="nav__link"') === 2, 'Пустой выбор не должен менять бургер-меню');
-    echo "OK: меню ПК по флажку и XML_ID=Y, список «Ещё», полное мобильное меню и общий источник ссылок\n";
+
+    CIBlockPropertyEnum::$available = true;
+    CIBlockElement::$visibility = [1 => '80', 2 => '81'];
+    $menu = loadMenu([1, 1, 1], 'boolean');
+    $desktop = renderMenu($menu, 'desktop');
+    $mobile = renderMenu($menu, 'mobile');
+    check(str_contains($desktop, 'href="/section-1/"') && !str_contains($desktop, 'id="desktop-services-1"'), 'Раздел без видимых на ПК услуг остаётся ссылкой без пустого подменю');
+    check(!str_contains($desktop, 'href="/service-1/"') && str_contains($mobile, 'href="/service-1/"'), 'Вариант «Да» скрывает услугу только на ПК');
+    check(str_contains($desktop, 'href="/service-2/"') && str_contains($desktop, 'href="/service-3/"'), 'Другой вариант и пустое значение не скрывают услуги');
+    echo "OK: видимость разделов и услуг на ПК, список «Ещё», полное мобильное меню\n";
 }
