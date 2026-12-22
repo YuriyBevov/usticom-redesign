@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 
 <head>
   <meta charset="UTF-8">
@@ -10,6 +10,7 @@
 
   <?php
   include __DIR__ . '/include/canonical.php';
+  include __DIR__ . '/include/open-graph.php';
   $APPLICATION->ShowHead();
   ?>
   <title><? $APPLICATION->ShowTitle() ?></title>

@@ -5,9 +5,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 
 $heroDescription = trim((string)$heroDescription);
 $heroPrimaryLabel = (string)($heroPrimaryLabel ?? "Оставить заявку");
-$heroSecondaryLabel = (string)($heroSecondaryLabel ?? "Партнерская программа");
 $heroPrimaryUrl = (string)($heroPrimaryUrl ?? "");
-$heroSecondaryUrl = (string)($heroSecondaryUrl ?? "/partnership/");
 $heroFormTheme = 'Запросить расчёт стоимости: ' . html_entity_decode(strip_tags($heroTitle), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 ?>
 <section class="section inner-hero">
@@ -28,7 +26,6 @@ $heroFormTheme = 'Запросить расчёт стоимости: ' . html_e
 					<?php else: ?>
 						<button class="main-btn main-btn--size-lg" type="button" data-form-id="4" data-form-theme="<?= htmlspecialcharsbx($heroFormTheme) ?>"><?= htmlspecialcharsbx($heroPrimaryLabel) ?></button>
 					<?php endif; ?>
-					<a class="main-btn main-btn--outlined main-btn--size-lg" href="<?= htmlspecialcharsbx($heroSecondaryUrl) ?>"><?= htmlspecialcharsbx($heroSecondaryLabel) ?></a>
 					<?php if (!empty($heroPriceLink)): ?>
 						<a class="main-btn main-btn--outlined main-btn--size-lg" data-linked-price-section href="<?= htmlspecialcharsbx($heroPriceLink['URL']) ?>">Стоимость услуг</a>
 					<?php endif; ?>

@@ -49,6 +49,7 @@ $APPLICATION->SetTitle("Новости");
 		"IBLOCK_TYPE" => "usticom_site_content",
 		"INCLUDE_IBLOCK_INTO_CHAIN" => "Y",
 		"LIST_ACTIVE_DATE_FORMAT" => "d.m.Y",
+		"LIST_HEADING_TAG" => "h1",
 		"LIST_FIELD_CODE" => [
 			0 => "",
 			1 => "",

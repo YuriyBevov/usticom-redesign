@@ -30,6 +30,13 @@ $sections = CIBlockSection::GetList(
 );
 $sections->SetUrlTemplates('', (string)CIBlock::GetArrayByID(5, 'SECTION_PAGE_URL'));
 
+$hideOption = CIBlockPropertyEnum::GetList([], [
+    'IBLOCK_ID' => 5, 'CODE' => 'HIDE_SERVICE_IN_TOP_MENU', 'PROPERTY_ACTIVE' => 'Y', 'XML_ID' => 'Y',
+])->Fetch();
+$hideOptionId = (int)($hideOption['ID'] ?? 0);
+$elementFields = ['ID', 'IBLOCK_ID', 'IBLOCK_SECTION_ID', 'NAME', 'CODE', 'DETAIL_PAGE_URL'];
+if ($hideOptionId > 0) $elementFields[] = 'PROPERTY_HIDE_SERVICE_IN_TOP_MENU';
+
 while ($section = $sections->GetNext()) {
     $menuTitle = trim((string)($section['~UF_MENU_TITLE'] ?? $section['UF_MENU_TITLE'] ?? ''));
     $showInDesktopMenu = (bool)array_intersect($desktopMenuValues, array_map('strval', (array)($section['UF_SHOW_IN_DESKTOP_MENU'] ?? [])));
@@ -39,14 +46,15 @@ while ($section = $sections->GetNext()) {
         ['IBLOCK_ID' => 5, 'SECTION_ID' => (int)$section['ID'], 'INCLUDE_SUBSECTIONS' => 'Y', 'ACTIVE' => 'Y', 'ACTIVE_DATE' => 'Y', 'CHECK_PERMISSIONS' => 'Y', 'MIN_PERMISSION' => 'R'],
         false,
         false,
-        ['ID', 'IBLOCK_ID', 'IBLOCK_SECTION_ID', 'NAME', 'CODE', 'DETAIL_PAGE_URL']
+        $elementFields
     );
     $elements->SetUrlTemplates((string)CIBlock::GetArrayByID(5, 'DETAIL_PAGE_URL'));
     // GetList can return an element more than once when it belongs to several sections.
     while ($element = $elements->GetNext()) {
+        $hideOnDesktop = $hideOptionId > 0 && (int)($element['PROPERTY_HIDE_SERVICE_IN_TOP_MENU_ENUM_ID'] ?? 0) === $hideOptionId;
         $children[$element['ID']] = [
             $element['~NAME'], $element['~DETAIL_PAGE_URL'], [],
-            ['FROM_IBLOCK' => true, 'DEPTH_LEVEL' => 2, 'IS_PARENT' => false], ''
+            ['FROM_IBLOCK' => true, 'DEPTH_LEVEL' => 2, 'IS_PARENT' => false, 'HIDE_IN_DESKTOP_MENU' => $hideOnDesktop], ''
         ];
     }
     $aMenuLinks[] = [

@@ -1,0 +1,33 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$APPLICATION->IncludeComponent('bitrix:news.list', 'image-slider', [
+    'IBLOCK_TYPE' => 'usticom_site_content',
+    'IBLOCK_ID' => 17,
+    'NEWS_COUNT' => 20,
+    'SORT_BY1' => 'ACTIVE_FROM',
+    'SORT_ORDER1' => 'DESC',
+    'SORT_BY2' => 'SORT',
+    'SORT_ORDER2' => 'ASC',
+    'FIELD_CODE' => ['NAME', 'PREVIEW_PICTURE', 'DETAIL_PICTURE'],
+    'CHECK_DATES' => 'Y',
+    'INCLUDE_SUBSECTIONS' => 'N',
+    'CACHE_TYPE' => 'A',
+    'CACHE_TIME' => 36000000,
+    'CACHE_GROUPS' => 'Y',
+    'SET_TITLE' => 'N',
+    'SET_BROWSER_TITLE' => 'N',
+    'SET_META_DESCRIPTION' => 'N',
+    'SET_META_KEYWORDS' => 'N',
+    'INCLUDE_IBLOCK_INTO_CHAIN' => 'N',
+    'ADD_SECTIONS_CHAIN' => 'N',
+    'DISPLAY_BOTTOM_PAGER' => 'N',
+    'DISPLAY_TOP_PAGER' => 'N',
+    'EYEBROW_TEXT' => 'посмотрите наши',
+    'USE_PAGINATION' => 'N',
+    'USE_SWIPER_NAVIGATION' => 'Y',
+    'USE_SWIPER_PAGINATION' => 'N',
+    'CARD_TYPE' => 'image',
+    'USE_FANCY' => 'Y',
+    'USE_AUTO_FILL_MODE' => 'Y',
+], false);

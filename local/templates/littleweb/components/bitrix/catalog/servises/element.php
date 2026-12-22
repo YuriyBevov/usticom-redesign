@@ -15,6 +15,7 @@ $APPLICATION->IncludeComponent(
 		"ELEMENT_CODE" => $arResult["VARIABLES"]["ELEMENT_CODE"] ?? "",
 		"SECTION_ID" => $arParams["CURRENT_SECTION_ID"] ?? $arResult["VARIABLES"]["SECTION_ID"] ?? 0,
 		"SECTION_CODE" => $arResult["VARIABLES"]["SECTION_CODE"] ?? "",
+		"STRICT_SECTION_CHECK" => "Y",
 		"SECTION_URL" => (string)CIBlock::GetArrayByID((int)$arParams["IBLOCK_ID"], "SECTION_PAGE_URL"),
 		"DETAIL_URL" => (string)CIBlock::GetArrayByID((int)$arParams["IBLOCK_ID"], "DETAIL_PAGE_URL"),
 		"PROPERTY_CODE" => array_values(array_unique(array_merge((array)($arParams["DETAIL_PROPERTY_CODE"] ?? []), ["RELATED_SECTIONS", "FAQ_PREVIEW_TEXT", "FAQ_LINKED", "PRICES", "HERO_TIZZERS", "SEO_EYEBROW", "SEO_TITLE", "SERVICE_PREVIEW_TITLE"]))),

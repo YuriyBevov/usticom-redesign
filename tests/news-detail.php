@@ -16,7 +16,6 @@ class CIBlock {
 }
 class MaterialApplication {
     public array $calls = [];
-    public function AddHeadString(...$args): void {}
     public function GetCurDir(): string { return '/news/'; }
     public function IncludeComponent($name, $template, $params, ...$args): void {
         $this->calls[] = ['template' => $template, 'params' => $params, 'filter' => $GLOBALS[$params['FILTER_NAME']]];
@@ -32,7 +31,9 @@ class MaterialTemplate {
     public function GetEditAreaId($id): string { return 'item-' . $id; }
     public function render(string $template, array $arResult, array $arParams): string {
         global $APPLICATION;
-        $component = null;
+        $component = new class {
+            public function setResultCacheKeys(array $keys): void {}
+        };
         ob_start();
         include __DIR__ . '/../local/templates/littleweb/components/bitrix/' . $template . '/template.php';
         return ob_get_clean();

@@ -11,6 +11,8 @@ $previewType = (string)($arResult["PREVIEW_TEXT_TYPE"] ?? "text");
 $previewTitle = trim((string)($arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["~VALUE"] ?? $arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["VALUE"] ?? ""));
 $previewTitle = $previewTitle === "" ? "Коротко об услуге" : $previewTitle;
 $picture = !empty($arResult["DETAIL_PICTURE"]) ? $arResult["DETAIL_PICTURE"] : ($arResult["PREVIEW_PICTURE"] ?? null);
+$arResult['OG_IMAGE'] = $picture['SRC'] ?? '';
+$component->setResultCacheKeys(['OG_IMAGE']);
 $imageBase = SITE_TEMPLATE_PATH . "/components/bitrix/catalog/servises/_src/images/detail/";
 
 $detail = trim((string)($arResult["~DETAIL_TEXT"] ?? $arResult["DETAIL_TEXT"] ?? ""));
@@ -31,9 +33,7 @@ $heroDescriptionType = $arResult["PREVIEW_TEXT_TYPE"];
 
 $heroPicture = $picture ?: ["SRC" => $imageBase . "hero.png", "WIDTH" => 1086, "HEIGHT" => 1448];
 $heroPrimaryLabel = "Получить расчёт стоимости";
-$heroSecondaryLabel = "Контакты";
 $heroPrimaryUrl = "#service-request";
-$heroSecondaryUrl = "/contacts/";
 
 include dirname(__DIR__, 3) . "/partials/detail-hero.php";
 ?>
@@ -230,6 +230,8 @@ endif; ?>
 	"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
 	"ADD_SECTIONS_CHAIN" => "N",
 ], $component, ["HIDE_ICONS" => "Y"]); ?>
+
+<?php include $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH . '/include/certificates.php'; ?>
 
 <?php $APPLICATION->IncludeComponent("bitrix:news.list", "industries", [
 	"IBLOCK_TYPE" => "usticom_site_content",

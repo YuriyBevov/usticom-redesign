@@ -27,7 +27,9 @@ class SectionTemplate {
         global $APPLICATION;
         $arResult = ['ID' => 585, 'NAME' => 'Раздел', 'ITEMS' => $items, '~DESCRIPTION' => $description, 'DESCRIPTION_TYPE' => 'html'];
         $arParams = ['IBLOCK_ID' => 5, 'IBLOCK_TYPE' => 'usticom_site_content', 'CACHE_TYPE' => 'A', 'CACHE_TIME' => 36000000, 'CACHE_GROUPS' => 'Y', 'DETAIL_URL' => '/#SECTION_CODE#/#ELEMENT_CODE#/'];
-        $component = null;
+        $component = new class {
+            public function setResultCacheKeys(array $keys): void {}
+        };
         $base = __DIR__ . '/../local/templates/littleweb/components/bitrix/catalog/servises/bitrix/catalog.section/servises/';
         include $base . 'result_modifier.php';
         ob_start(); include $base . 'template.php'; $html = ob_get_clean();
