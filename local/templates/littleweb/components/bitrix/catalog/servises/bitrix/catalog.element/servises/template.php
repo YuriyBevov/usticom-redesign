@@ -6,8 +6,13 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 $this->setFrameMode(true);
 
 $name = (string)($arResult["~NAME"] ?? $arResult["NAME"] ?? "");
-$preview = trim((string)($arResult["PROPERTIES"]["SERVICE_PREVIEW_TEXT"]["~VALUE"]["TEXT"] ?? $arResult["PROPERTIES"]["SERVICE_PREVIEW_TEXT"]["~VALUE"]["TEXT"] ?? ""));
-$previewType = (string)($arResult["PREVIEW_TEXT_TYPE"] ?? "text");
+$previewProperty = $arResult["PROPERTIES"]["SERVICE_PREVIEW_TEXT"] ?? [];
+$previewValue = $previewProperty["~VALUE"] ?? $previewProperty["VALUE"] ?? "";
+$preview = trim((string)(is_array($previewValue) ? ($previewValue["TEXT"] ?? "") : $previewValue));
+if (!isset($previewProperty["~VALUE"])) {
+	$preview = htmlspecialcharsback($preview);
+}
+$previewType = is_array($previewValue) ? strtolower((string)($previewValue["TYPE"] ?? "text")) : "text";
 $previewTitle = trim((string)($arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["~VALUE"] ?? $arResult["PROPERTIES"]["SERVICE_PREVIEW_TITLE"]["VALUE"] ?? ""));
 $previewTitle = $previewTitle === "" ? "Коротко об услуге" : $previewTitle;
 $picture = !empty($arResult["DETAIL_PICTURE"]) ? $arResult["DETAIL_PICTURE"] : ($arResult["PREVIEW_PICTURE"] ?? null);
