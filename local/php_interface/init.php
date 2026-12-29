@@ -19,3 +19,4 @@ require_once $includesPath . 'debug.php';
 
 require_once $includesPath . 'form-inline-consent.php';
 require_once $includesPath . 'service-price-links.php';
+require_once $includesPath . 'website-crm.php';
