@@ -239,6 +239,28 @@
 	</div>
 </footer>
 
+<script>
+(function () {
+    function capture(form) {
+        if (!(form instanceof HTMLFormElement) || !form.querySelector('[name="WEB_FORM_ID"]')) return;
+        let field = form.querySelector('[name="usticom_page"]');
+        if (!field) {
+            field = document.createElement('input');
+            field.type = 'hidden';
+            field.name = 'usticom_page';
+            form.appendChild(field);
+        }
+        field.value = location.origin + location.pathname;
+    }
+    document.addEventListener('submit', event => capture(event.target), true);
+    document.addEventListener('click', event => capture(event.target.closest('form')), true);
+    document.addEventListener('formdata', event => {
+        if (event.target.querySelector('[name="WEB_FORM_ID"]')) {
+            event.formData.set('usticom_page', location.origin + location.pathname);
+        }
+    }, true);
+})();
+</script>
 </body>
 
 </html>
