@@ -171,19 +171,30 @@ def unpack(archive, destination):
     return metadata
 
 
-def check_drift(root, metadata):
-    for name, checksum in metadata.get('code', {}).items():
+def check_drift(root, expected):
+    for name, checksum in expected.items():
         path = safe_path(root, name)
-        if not path.is_file() or sha(path) != checksum:
+        if (sha(path) if path.is_file() else None) != checksum:
             raise RuntimeError('Managed code changed on server; save and reconcile before deployment: ' + name)
 
 
 def changes(root, previous, incoming):
-    check_drift(root, previous)
+    old, new = previous['code'], incoming['code']
+    expected = {}
     writes = []
-    for name, checksum in incoming['code'].items():
+    for name in sorted(old.keys() | new.keys()):
         path = safe_path(root, name)
-        if not path.exists() or sha(path) != checksum:
+        actual = sha(path) if path.is_file() else None
+        expected[name] = actual
+        # Adopt an identical server edit without rewriting it. Missing managed
+        # files and edits to files scheduled for deletion still block release.
+        if name in new and actual == new[name]:
+            continue
+        if name in old and actual != old[name]:
+            raise RuntimeError('Managed code changed on server; save and reconcile before deployment: ' + name)
+        if name not in old and actual is not None and 'revision' in previous:
+            raise RuntimeError('New release path conflicts with existing server file: ' + name)
+        if name in new:
             writes.append(name)
     # Retain old hashed assets so previously cached HTML continues to work.
     deletes = [n for n in previous.get('code', {}) if n not in incoming['code'] and '/_dist/' not in n]
@@ -191,7 +202,7 @@ def changes(root, previous, incoming):
     for name in incoming['seeds']:
         if not safe_path(root, name).exists():
             seeds.append(name)
-    return sorted(writes), sorted(deletes), sorted(seeds)
+    return writes, sorted(deletes), sorted(seeds), expected
 
 
 def snapshot(root, destination, names, previous):
@@ -310,7 +321,7 @@ def apply(root, state, archive, plan=False):
         unpacked = Path(temporary)
         incoming = unpack(archive, unpacked)
         previous = load_json(state / 'current.json', {'code': {}})
-        writes, deletes, seeds = changes(root, previous, incoming)
+        writes, deletes, seeds, expected = changes(root, previous, incoming)
         print(json.dumps({'revision': incoming['revision'], 'write': writes, 'delete': deletes,
                           'create_content_if_missing': seeds}, ensure_ascii=False, indent=2), flush=True)
         if plan:
@@ -334,8 +345,8 @@ def apply(root, state, archive, plan=False):
                             '--root', str(root), '--destination', str(backup / 'data'),
                             '--php', config.get('php', 'php')], check=True)
         # Refuse server edits that happened while the backup was running.
-        check_drift(root, previous)
         check_snapshot(root, backup)
+        check_drift(root, expected)
         shutil.copytree(unpacked / 'ops', backup / 'ops')
         write_json(state / 'pending.json', {'backup': stamp, 'revision': incoming['revision']})
         try:
@@ -373,7 +384,7 @@ def recover(root, state, manual=False):
         raise RuntimeError('No deployment to recover or roll back')
     backup = safe_path(state, 'backups/' + journal['backup'] + '/before.json').parent
     if manual:
-        check_drift(root, load_json(state / 'current.json', {'code': {}}))
+        check_drift(root, load_json(state / 'current.json', {'code': {}})['code'])
         # Save current code too so an operator can undo a manual rollback.
         rescue = state / 'backups' / ('before-rollback-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
         before = load_json(backup / 'before.json')

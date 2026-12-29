@@ -169,6 +169,54 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual((self.root / 'index.php').read_text(), 'server hotfix')
         self.assertFalse(self.called_backup)
 
+    def test_identical_server_changes_are_adopted_without_writes(self):
+        self.apply(self.artifact())
+        code = {'index.php': 'server hotfix', 'local/php_interface/includes/website-crm.php': 'handler'}
+        for name, value in code.items():
+            self.put(name, value)
+        archive = self.artifact(code=code, revision='b' * 40)
+        with patch.object(remote, 'atomic_bytes', wraps=remote.atomic_bytes) as write:
+            self.apply(archive)
+            self.assertFalse(any(call[0][0] in [self.root / name for name in code]
+                                 for call in write.call_args_list))
+        current = remote.load_json(self.state / 'current.json')
+        self.assertEqual(current['code'], {n: checksum(v) for n, v in code.items()})
+        self.put('local/php_interface/includes/website-crm.php', 'later edit')
+        with self.assertRaisesRegex(RuntimeError, 'changed on server'):
+            remote.recover(self.root, self.state, manual=True)
+
+    def test_new_release_path_cannot_replace_different_server_file(self):
+        self.apply(self.artifact())
+        path = self.put('404.php', 'server only')
+        with self.assertRaisesRegex(RuntimeError, 'conflicts with existing server file'):
+            self.apply(self.artifact(code={'index.php': 'new code', '404.php': 'different'}))
+        self.assertEqual(path.read_text(), 'server only')
+
+    def test_removed_or_modified_managed_file_blocks_deletion(self):
+        self.apply(self.artifact(code={'index.php': 'v1', '404.php': 'old'}))
+        path = self.put('404.php', 'manually changed')
+        for missing in (False, True):
+            if missing:
+                path.unlink()
+            with self.assertRaisesRegex(RuntimeError, 'changed on server'):
+                self.apply(self.artifact())
+
+    def test_matching_files_are_rechecked_after_backup(self):
+        self.apply(self.artifact())
+        self.put('index.php', 'server hotfix')
+        self.put('404.php', 'new file')
+        original = self.subprocess
+        def edit(command, **kwargs):
+            result = original(command, **kwargs)
+            if any(str(part).endswith('/backup.py') for part in command):
+                self.put('404.php', 'another edit')
+            return result
+        remote.subprocess.run.side_effect = edit
+        with self.assertRaisesRegex(RuntimeError, 'changed on server'):
+            self.apply(self.artifact(code={'index.php': 'server hotfix', '404.php': 'new file'}))
+        self.assertEqual((self.root / '404.php').read_text(), 'another edit')
+        self.assertFalse((self.state / 'pending.json').exists())
+
     def test_removed_managed_code_deleted_and_old_assets_and_unmanaged_files_retained(self):
         asset = 'local/templates/littleweb/_dist/old.css'
         self.put('unmanaged.php', 'preserve')
